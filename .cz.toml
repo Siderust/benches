@@ -1,4 +1,3 @@
-# Commit message tooling only; release tooling remains unchanged.
 [tool.commitizen]
 name = "cz_conventional_commits"
 allowed_prefixes = []
