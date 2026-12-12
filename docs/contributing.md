@@ -103,3 +103,9 @@ npm run build:standalone
 ```
 
 The standalone build copies data from `../../static_export` into `dist/data/lab`.
+
+## Commit messages and pull requests
+
+Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) in English, with optional scopes. Install `uv tool install commitizen==4.20.1` and use `cz commit`. PR titles are validated; preserve the title and meaningful body when squash merging. Automated commits must also follow the convention.
+
+Follow the [Siderust organization release policy](https://github.com/Siderust/.github/blob/main/RELEASES.md). The benchmark lab is not a versioned library distribution; use the shared commit convention without creating artificial package versions or tags. Existing benchmark data publication and validation remain unchanged.

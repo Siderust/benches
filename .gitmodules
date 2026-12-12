@@ -13,3 +13,6 @@
 [submodule "pipeline/adapters/siderust_adapter/vendor/siderust"]
 	path = pipeline/adapters/siderust_adapter/vendor/siderust
 	url = git@github.com:Siderust/siderust.git
+[submodule ".github/devops"]
+	path = .github/devops
+	url = https://github.com/Siderust/DevOps.git

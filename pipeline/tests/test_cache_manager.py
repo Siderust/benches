@@ -230,9 +230,7 @@ def test_run_sh_run_forwards_publication_override_flags(tmp_path):
     venv_activate.write_text("export VIRTUAL_ENV=/tmp\n", encoding="utf-8")
     venv_activate.chmod(0o755)
 
-    stub_bin = temp_root / "stubbin"
-    stub_bin.mkdir()
-    stub_python = stub_bin / "python3"
+    stub_python = venv_activate.parent / "python"
     stub_python.write_text(
         "#!/usr/bin/env bash\nprintf '%s\\n' \"$@\"\n",
         encoding="utf-8",
@@ -242,7 +240,6 @@ def test_run_sh_run_forwards_publication_override_flags(tmp_path):
     result = subprocess.run(
         ["bash", "-lc", "./run.sh run pipeline/configs/full_fast.toml --allow-dirty-publish"],
         cwd=str(temp_root),
-        env={**os.environ, "PATH": str(stub_bin) + ":" + os.environ.get("PATH", "")},
         text=True,
         capture_output=True,
         timeout=30,
